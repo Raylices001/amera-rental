@@ -1,10 +1,11 @@
 "use client"
 
 import { useRouter, useSearchParams } from "next/navigation"
-import { useEffect, useState } from "react"
+import { useEffect, useState, Suspense } from "react"
 import { ReturnForm } from "@/components/screens/return-form"
 
-export default function ReturnPage() {
+// 把用到 useSearchParams 的逻辑单独抽成子组件
+function ReturnPageContent() {
   const router = useRouter()
   const searchParams = useSearchParams()
   const [orderInfo, setOrderInfo] = useState<{ orderNo: string; customerName: string } | null>(null)
@@ -28,12 +29,9 @@ export default function ReturnPage() {
   const handleSubmit = async (expressNo: string) => {
     if (orderInfo) {
       try {
-        // 调用接口更新订单归还信息
         const response = await fetch('/api/orders/return', {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
+          headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             orderNo: orderInfo.orderNo,
             expressNo: expressNo,
@@ -80,5 +78,14 @@ export default function ReturnPage() {
         onSubmit={handleSubmit}
       />
     </div>
+  )
+}
+
+// 外层用 Suspense 包裹
+export default function ReturnPage() {
+  return (
+    <Suspense fallback={<div className="flex items-center justify-center h-screen">加载中...</div>}>
+      <ReturnPageContent />
+    </Suspense>
   )
 }
