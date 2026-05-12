@@ -1,0 +1,2 @@
+:HL["/_next/static/chunks/08m~5d~_iw88h.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"shipment","param":null,"prefetchHints":0,"slots":{"children":{"name":"upload","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}},"staleTime":300,"buildId":"tevZZ5EGr8Wq6DpcL1OFN"}

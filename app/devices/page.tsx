@@ -43,14 +43,12 @@ function DevicesContent({ onBack }: { onBack: () => void }) {
       const startDate = now.toISOString().split('T')[0]
       const endDate = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0]
       
-      const apiKey = process.env.API_KEY || ''
-      
-      const response = await fetch('/api/erp/openapi', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'key': apiKey
-        },
+const response = await fetch('https://nest2.fakepx.com/api/openapi', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    'key': process.env.NEXT_PUBLIC_API_KEY || ''
+  },
         body: JSON.stringify({
           action: "findedevices",
           time: Date.now(),
